@@ -1,0 +1,28 @@
+name: Release HP OS ISO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools
+      - name: Build live ISO
+        run: sudo ./build-iso.sh
+      - name: Publish GitHub release and ISO asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: HP OS 1.0.0
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          files: hp-os-1.0-amd64.iso
