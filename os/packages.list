@@ -1,190 +1,68 @@
-# HP OS — pakkettenlijst (Debian/Ubuntu base, XFCE desktop)
-# Lichtgewicht: draait soepel op 4GB RAM / oudere HP CPU
-
-# --- Basis systeem ---
+# HP OS live image packages (Ubuntu 24.04 / noble)
+# Keep this list to packages available in Ubuntu's official archive.
 linux-image-generic
-systemd
 systemd-sysv
-grub-pc
-grub-efi-amd64-bin
-shim-signed
-efibootmgr
-os-prober
-firmware-linux
-firmware-linux-nonfree
-linux-firmware
-microcode-intel
-microcode-amd
+sudo
 
-# --- Desktop (XFCE, Mint-achtig) ---
+# Lightweight desktop
+xorg
 xfce4
 xfce4-goodies
+lightdm
+lightdm-gtk-greeter
+network-manager
+network-manager-gnome
+thunar
+thunar-archive-plugin
 xfce4-terminal
 xfce4-screenshooter
 xfce4-taskmanager
 xfce4-power-manager
-xfce4-notifyd
-xfce4-xkb-plugin
-lightdm
-lightdm-gtk-greeter
-lightdm-gtk-greeter-settings
-network-manager
-network-manager-gnome
-blueman
-pavucontrol
-volumeicon-xfce
-orage
-ristretto
 mousepad
-thunar
-thunar-archive-plugin
-thunar-volman
-xarchiver
-evince
-epdfview
-gpicview
-galculator
-xfburn
-libreoffice-calc
-libreoffice-writer
-libreoffice-impress
-libreoffice-core
-hunspell-nl
-hunspell-en-us
-fonts-dejavu
-fonts-noto
-fonts-liberation
-numix-icon-theme
-numix-gtk-theme
+ristretto
+pavucontrol
+blueman
 arc-theme
 papirus-icon-theme
+fonts-dejavu
+fonts-noto
 
-# --- Browser & communicatie ---
-firefox-esr
-thunderbird-esr
-hexchat
-transmission-gtk
-filezilla
+# Browser and basic apps
+epiphany-browser
+vlc
+libreoffice-writer
+libreoffice-calc
+file-roller
 
-# --- Android APK ondersteuning (Waydroid) ---
-waydroid
-python3-gi
-python3-gi-cairo
-gir1.2-gtk-3.0
-gir1.2-glib-2.0
-adb
-android-tools-adb
-android-tools-fastboot
-scrcpy
-fuse
-libfuse2
-libgbm1
-libegl1
-libgl1
-lxc
-uidmap
-
-# --- Remote control ---
-x11vnc
-novnc
-websockify
-openssh-server
-avahi-daemon
-avahi-utils
-qrencode
-python3-qrcode
-python3-flask
-curl
-wget
-nmap
-arp-scan
-
-# --- Installer & schijf tools ---
-calamares
+# Live boot and install support
+casper
 parted
-gptfdisk
+gdisk
 dosfstools
 ntfs-3g
 exfatprogs
-btrfs-progs
-xfsprogs
-gparted
-disks
 rsync
-squashfs-tools
-casper
-live-boot
-live-config
-live-config-systemd
-live-tools
+grub-efi-amd64-bin
+grub-pc-bin
 
-# --- Drivers & hardware (HP) ---
-broadcom-sta-dkms
-bcmwl-kernel-source
-realtek-firmware
-iwlwifi
-bluez
-bluez-tools
-rfkill
-acpi
-acpid
-cpufrequtils
-thermald
-tlp
-powertop
-lm-sensors
-hplip
-printer-driver-hpcups
-system-config-printer
-sane
-xsane
-v4l2loopback-dkms
+# Hardware, network and remote access
+linux-firmware
+amd64-microcode
+network-manager
+openssh-server
+avahi-daemon
+x11vnc
+novnc
+websockify
+xserver-xorg-video-all
 
-# --- Multimedia ---
-vlc
-mpv
-audacious
-pavucontrol
-pulseaudio
-pulseaudio-utils
-alsa-utils
-gstreamer1.0-plugins-base
-gstreamer1.0-plugins-good
-gstreamer1.0-plugins-ugly
-gstreamer1.0-libav
-libavcodec-dev
-libdvd-pkg
-ubuntu-restricted-extras
-
-# --- Tools ---
-htop
-neofetch
-fastfetch
-tree
-unzip
-p7zip-full
-rar
-file-roller
-gnome-disk-utility
-dconf-editor
-gparted
-timeshift
-snapper
-grub-customizer
-synaptic
-apt-transport-https
-software-properties-common
-gnupg
+# Android support: availability is enabled from Waydroid's upstream repository
+curl
 ca-certificates
-policykit-1
-sudo
-bash-completion
-command-not-found
-less
-nano
-vim
-gedit
-gnome-calculator
-gnome-system-monitor
-gnome-logs
-journalctl-desktop-notification
+gnupg
+python3-gi
+python3-gi-cairo
+gir1.2-gtk-3.0
+adb
+lxc
+uidmap

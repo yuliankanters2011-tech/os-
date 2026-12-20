@@ -39,14 +39,15 @@ Je krijgt een klikbare desktop met installer, Android-venster en remote-control 
 
 ## 💿 ISO bouwen & op USB zetten
 
-### 1. Bouw de ISO (op Ubuntu/Debian)
+### 1. Bouw de ISO (op Ubuntu 24.04)
 
 ```bash
-sudo apt install xorriso squashfs-tools grub-pc-bin mtools debootstrap
-chmod +x build-iso.sh
-./build-iso.sh
-# Resultaat: hp-os.iso  (~1,8 GB)
+sudo apt install debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools
+sudo ./build-iso.sh
+# Resultaat: hp-os-1.0-amd64.iso
 ```
+
+Of start **Actions → Build HP OS ISO → Run workflow** in GitHub. De artifact is 14 dagen beschikbaar na een geslaagde build. De eerste bootbare image is een minimale live-image; Android support is afhankelijk van Waydroid en compatibele kernelmodules/hardware.
 
 ### 2. Schrijf naar USB (min. 8 GB, liefst USB-HDD/SSD)
 

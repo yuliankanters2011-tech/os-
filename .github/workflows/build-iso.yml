@@ -1,0 +1,32 @@
+name: Build HP OS ISO
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'build-iso.sh'
+      - 'os/**'
+      - '.github/workflows/build-iso.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools
+      - name: Build live ISO
+        run: sudo ./build-iso.sh
+      - name: Upload bootable ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: hp-os-1.0-amd64-iso
+          path: hp-os-1.0-amd64.iso
+          if-no-files-found: error
+          retention-days: 14
