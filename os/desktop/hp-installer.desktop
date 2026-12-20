@@ -2,7 +2,7 @@
 Type=Application
 Name=HP OS Installeren
 Comment=Installeer HP OS op je USB-schijf
-Exec=/usr/bin/python3 /opt/hp-os-installer/installer.py
+Exec=/usr/bin/python3 /opt/hp-os/installer/installer.py
 Icon=drive-harddisk
 Terminal=false
 Categories=System;

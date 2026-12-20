@@ -47,7 +47,7 @@ log "noVNC PID: $NOVNC_PID"
 
 # --- 3. Status server (live preview + info) ---
 log "Status server starten op poort $STATUS_PORT..."
-python3 /opt/hp-os-remote/status-server.py --port $STATUS_PORT &
+python3 /opt/hp-os/remote/status-server.py --port $STATUS_PORT &
 STATUS_PID=$!
 log "Status server PID: $STATUS_PID"
 
