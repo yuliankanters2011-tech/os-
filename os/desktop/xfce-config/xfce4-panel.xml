@@ -1,63 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<channel name="xfce4-panel" version="4.14">
-  <!-- HP OS taakbalk: Mint-achtig, onderaan, groen accent -->
+<channel name="xfce4-panel" version="1.0">
   <property name="panels" type="array">
     <property name="panel-1" type="empty">
-      <property name="position" type="string" value="bottom"/>
+      <property name="position" type="string" value="p=8;x=0;y=0"/>
       <property name="length" type="int" value="100"/>
-      <property name="size" type="int" value="42"/>
-      <property name="background-color" type="empty">
-        <property name="red" type="double" value="0.10"/>
-        <property name="green" type="double" value="0.12"/>
-        <property name="blue" type="double" value="0.16"/>
-        <property name="alpha" type="double" value="0.95"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="size" type="uint" value="42"/>
+      <property name="length-adjust" type="bool" value="false"/>
+      <property name="span-monitors" type="bool" value="false"/>
+      <property name="mode" type="uint" value="0"/>
+      <property name="autohide-behavior" type="uint" value="0"/>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-color" type="array">
+        <value type="double" value="0.055"/><value type="double" value="0.090"/><value type="double" value="0.110"/><value type="double" value="0.96"/>
       </property>
       <property name="plugin-ids" type="array">
-        <property name="item" type="int" value="1"/>
-        <property name="item" type="int" value="2"/>
-        <property name="item" type="int" value="3"/>
-        <property name="item" type="int" value="4"/>
-        <property name="item" type="int" value="5"/>
-        <property name="item" type="int" value="6"/>
-        <property name="item" type="int" value="7"/>
+        <value type="int" value="1"/><value type="int" value="2"/><value type="int" value="3"/><value type="int" value="4"/><value type="int" value="5"/><value type="int" value="6"/><value type="int" value="7"/>
       </property>
     </property>
   </property>
   <property name="plugins" type="empty">
-    <property name="plugin-1" type="empty">
-      <property name="type" type="string" value="applicationsmenu"/>
-      <property name="name" type="string" value="HP OS Menu"/>
-    </property>
-    <property name="plugin-2" type="empty">
-      <property name="type" type="string" value="tasklist"/>
-    </property>
-    <property name="plugin-3" type="empty">
-      <property name="type" type="string" value="launcher"/>
-      <property name="items" type="array">
-        <property name="item" type="string" value="thunar.desktop"/>
-      </property>
-    </property>
-    <property name="plugin-4" type="empty">
-      <property name="type" type="string" value="launcher"/>
-      <property name="items" type="array">
-        <property name="item" type="string" value="firefox.desktop"/>
-      </property>
-    </property>
-    <property name="plugin-5" type="empty">
-      <property name="type" type="string" value="launcher"/>
-      <property name="items" type="array">
-        <property name="item" type="string" value="hp-apk-installer.desktop"/>
-      </property>
-    </property>
-    <property name="plugin-6" type="empty">
-      <property name="type" type="string" value="launcher"/>
-      <property name="items" type="array">
-        <property name="item" type="string" value="hp-remote.desktop"/>
-      </property>
-    </property>
-    <property name="plugin-7" type="empty">
-      <property name="type" type="string" value="clock"/>
-      <property name="format" type="string" value="%H:%M"/>
-    </property>
+    <property name="plugin-1" type="empty"><property name="type" type="string" value="whiskermenu"/><property name="button-title" type="string" value="HP OS"/></property>
+    <property name="plugin-2" type="empty"><property name="type" type="string" value="tasklist"/></property>
+    <property name="plugin-3" type="empty"><property name="type" type="string" value="separator"/></property>
+    <property name="plugin-4" type="empty"><property name="type" type="string" value="launcher"/><property name="items" type="array"><value type="string" value="thunar.desktop"/></property></property>
+    <property name="plugin-5" type="empty"><property name="type" type="string" value="launcher"/><property name="items" type="array"><value type="string" value="org.gnome.Epiphany.desktop"/></property></property>
+    <property name="plugin-6" type="empty"><property name="type" type="string" value="systray"/></property>
+    <property name="plugin-7" type="empty"><property name="type" type="string" value="clock"/><property name="digital-format" type="string" value="%H:%M"/></property>
   </property>
 </channel>

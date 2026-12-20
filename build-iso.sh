@@ -7,7 +7,7 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 WORKDIR="${WORKDIR:-$ROOT/build}"
 CHROOT="$WORKDIR/chroot"
 ISO_DIR="$WORKDIR/iso"
-ISO_NAME="${ISO_NAME:-$ROOT/hp-os-1.0-amd64.iso}"
+ISO_NAME="${ISO_NAME:-$ROOT/hp-os-1.0.1-amd64.iso}"
 RELEASE=noble
 ARCH=amd64
 MIRROR=https://archive.ubuntu.com/ubuntu
@@ -64,9 +64,18 @@ chroot "$CHROOT" /tmp/install-hpos-packages
 
 # Install project applications and configure the live desktop.
 echo '[3/6] HP OS configureren...'
-install -d "$CHROOT/opt/hp-os" "$CHROOT/etc/skel/.config/autostart" "$CHROOT/etc/skel/Desktop" "$CHROOT/etc/lightdm/lightdm.conf.d"
+install -d "$CHROOT/opt/hp-os" "$CHROOT/etc/skel/.config/autostart" "$CHROOT/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" "$CHROOT/etc/skel/Desktop" "$CHROOT/etc/lightdm/lightdm.conf.d" "$CHROOT/etc/lightdm/lightdm-gtk-greeter.conf.d" "$CHROOT/usr/share/backgrounds/hp-os"
 cp -a "$ROOT/os/." "$CHROOT/opt/hp-os/"
 cp "$ROOT/os/desktop/"*.desktop "$CHROOT/etc/skel/Desktop/"
+cp "$ROOT/os/desktop/xfce-config/"*.xml "$CHROOT/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/"
+cp "$ROOT/os/desktop/wallpaper.svg" "$CHROOT/usr/share/backgrounds/hp-os/hp-landscape.svg"
+cat > "$CHROOT/etc/lightdm/lightdm-gtk-greeter.conf.d/50-hp-os.conf" <<'EOF'
+[greeter]
+theme-name=Arc-Dark
+icon-theme-name=Papirus-Dark
+font-name=Noto Sans 10
+background=/usr/share/backgrounds/hp-os/hp-landscape.svg
+EOF
 chmod +x "$CHROOT/opt/hp-os/installer/installer.py" "$CHROOT/opt/hp-os/android/apk-installer.py" "$CHROOT/opt/hp-os/remote/remote-service.sh" "$CHROOT/opt/hp-os/remote/status-server.py" "$CHROOT/opt/hp-os/scripts/"*.sh
 cat > "$CHROOT/etc/lightdm/lightdm.conf.d/50-hp-os.conf" <<'EOF'
 [Seat:*]

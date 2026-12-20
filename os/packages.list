@@ -8,6 +8,8 @@ sudo
 xorg
 xfce4
 xfce4-goodies
+xfce4-whiskermenu-plugin
+librsvg2-common
 lightdm
 lightdm-gtk-greeter
 network-manager
