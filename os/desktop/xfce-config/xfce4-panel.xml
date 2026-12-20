@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-panel" version="4.14">
+  <!-- HP OS taakbalk: Mint-achtig, onderaan, groen accent -->
+  <property name="panels" type="array">
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="bottom"/>
+      <property name="length" type="int" value="100"/>
+      <property name="size" type="int" value="42"/>
+      <property name="background-color" type="empty">
+        <property name="red" type="double" value="0.10"/>
+        <property name="green" type="double" value="0.12"/>
+        <property name="blue" type="double" value="0.16"/>
+        <property name="alpha" type="double" value="0.95"/>
+      </property>
+      <property name="plugin-ids" type="array">
+        <property name="item" type="int" value="1"/>
+        <property name="item" type="int" value="2"/>
+        <property name="item" type="int" value="3"/>
+        <property name="item" type="int" value="4"/>
+        <property name="item" type="int" value="5"/>
+        <property name="item" type="int" value="6"/>
+        <property name="item" type="int" value="7"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-1" type="empty">
+      <property name="type" type="string" value="applicationsmenu"/>
+      <property name="name" type="string" value="HP OS Menu"/>
+    </property>
+    <property name="plugin-2" type="empty">
+      <property name="type" type="string" value="tasklist"/>
+    </property>
+    <property name="plugin-3" type="empty">
+      <property name="type" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <property name="item" type="string" value="thunar.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-4" type="empty">
+      <property name="type" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <property name="item" type="string" value="firefox.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-5" type="empty">
+      <property name="type" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <property name="item" type="string" value="hp-apk-installer.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-6" type="empty">
+      <property name="type" type="string" value="launcher"/>
+      <property name="items" type="array">
+        <property name="item" type="string" value="hp-remote.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-7" type="empty">
+      <property name="type" type="string" value="clock"/>
+      <property name="format" type="string" value="%H:%M"/>
+    </property>
+  </property>
+</channel>
