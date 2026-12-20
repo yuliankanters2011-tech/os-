@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=APK Installer (Android)
+Comment=Installeer Android APK's via Waydroid
+Exec=/usr/bin/python3 /opt/hp-os-android/apk-installer.py
+Icon=android
+Terminal=false
+Categories=System;Utility;
+MimeType=application/vnd.android.package-archive;

@@ -1,0 +1,171 @@
+/* HP OS — XFCE / Mint-achtige desktop */
+:root{
+  --mint:#87a752; --mint-dark:#6b8a3f; --hp-blue:#0096d6;
+  --taskbar:#1e2128; --taskbar-light:#2a2e38;
+  --window-bg:#f2f2f2; --window-dark:#2b2b2b;
+  --radius:10px; --shadow:0 8px 32px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+/* ---------- Boot ---------- */
+#boot{height:100vh;background:radial-gradient(ellipse at center,#1a2a3a 0%,#0a0f16 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:18px}
+.boot-logo{text-align:center}
+.boot-icon{font-size:72px;color:var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.boot-logo h1{font-size:52px;font-weight:300;letter-spacing:6px}
+.boot-logo p{color:#8ab4d6;margin-top:4px}
+.boot-bar{width:320px;height:6px;background:#222;border-radius:3px;overflow:hidden}
+#boot-progress{height:100%;width:0%;background:linear-gradient(90deg,var(--mint),var(--hp-blue));transition:width .3s}
+#boot-text{color:#aaa;font-size:14px}
+.boot-hint{position:absolute;bottom:24px;color:#555;font-size:12px}
+
+/* ---------- Desktop ---------- */
+#desktop{height:100vh;position:relative;
+  background:linear-gradient(135deg,#2d4a22 0%,#87a752 45%,#1a3a5c 100%);
+  background-size:cover;user-select:none}
+#desktop.wallpaper-2{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364)}
+#desktop.wallpaper-3{background:linear-gradient(135deg,#42275a,#734b6d)}
+#desktop.wallpaper-4{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)}
+
+#desktop-icons{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;flex-wrap:wrap;max-height:calc(100vh - 70px)}
+.dicon{width:92px;padding:10px 4px;text-align:center;color:#fff;border-radius:8px;cursor:pointer;
+  text-shadow:0 1px 3px rgba(0,0,0,.7);font-size:12px}
+.dicon:hover{background:rgba(255,255,255,.15)}
+.dicon .ic{font-size:34px;display:block;margin-bottom:4px}
+
+/* ---------- Vensters ---------- */
+.window{position:absolute;background:var(--window-bg);border-radius:var(--radius);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:320px;min-height:200px;
+  overflow:hidden;border:1px solid rgba(0,0,0,.2)}
+.window.focused{border-color:var(--mint)}
+.win-titlebar{background:linear-gradient(180deg,#3a3f4a,#2a2e38);color:#fff;
+  padding:8px 12px;display:flex;align-items:center;gap:8px;cursor:grab;font-size:13px;font-weight:600}
+.win-titlebar:active{cursor:grabbing}
+.win-titlebar .win-ic{font-size:16px}
+.win-btns{margin-left:auto;display:flex;gap:4px}
+.win-btns button{width:28px;height:22px;border:none;border-radius:4px;background:rgba(255,255,255,.12);color:#fff;font-size:12px}
+.win-btns button:hover{background:rgba(255,255,255,.25)}
+.win-btns .close:hover{background:#e81123}
+.win-body{flex:1;overflow:auto;padding:14px;font-size:13px;color:#222}
+.window.maximized{left:0!important;top:0!important;width:100%!important;height:calc(100vh - 46px)!important;border-radius:0}
+.window.minimized{display:none}
+
+/* ---------- Taakbalk ---------- */
+#taskbar{position:absolute;bottom:0;left:0;right:0;height:46px;background:var(--taskbar);
+  display:flex;align-items:center;padding:0 8px;gap:6px;z-index:9000;border-top:2px solid var(--mint)}
+#start-btn{background:var(--mint);color:#fff;border:none;padding:8px 16px;border-radius:6px;
+  font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+#start-btn:hover{background:var(--mint-dark)}
+.start-logo{font-size:16px}
+#task-buttons{flex:1;display:flex;gap:4px;overflow:hidden}
+.task-btn{background:var(--taskbar-light);color:#ccc;border:none;padding:7px 12px;border-radius:6px;
+  font-size:12px;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.task-btn.active{background:#3d4454;color:#fff;border-bottom:2px solid var(--mint)}
+.tray{display:flex;align-items:center;gap:10px;color:#ccc;font-size:14px;padding-right:6px}
+#clock{color:#fff;font-weight:600;font-size:13px;min-width:52px;text-align:right}
+
+/* ---------- Startmenu ---------- */
+#startmenu{position:absolute;bottom:50px;left:8px;width:520px;max-width:94vw;background:#23262e;
+  border-radius:12px;box-shadow:var(--shadow);z-index:9500;color:#eee;overflow:hidden;border:1px solid #3a3f4a}
+.start-header{padding:14px;background:#2a2e38;display:flex;align-items:center;gap:12px}
+.start-user{display:flex;align-items:center;gap:10px;flex:1}
+.avatar{font-size:28px;background:#3d4454;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.start-user small{display:block;color:#999;font-size:11px}
+#start-search{flex:1;background:#1a1d24;border:1px solid #3a3f4a;color:#fff;padding:8px 12px;border-radius:6px;outline:none}
+.start-body{display:flex;min-height:280px;max-height:360px}
+.start-apps{flex:1;overflow:auto;padding:8px}
+.start-app{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13px}
+.start-app:hover{background:#3d4454}
+.start-app .ic{font-size:20px;width:28px;text-align:center}
+.start-side{width:170px;background:#1e2128;padding:10px;display:flex;flex-direction:column;gap:4px}
+.start-side button{background:none;border:none;color:#ccc;text-align:left;padding:8px 10px;border-radius:6px;font-size:12px}
+.start-side button:hover{background:#3d4454;color:#fff}
+.start-footer{display:flex;gap:6px;padding:10px;background:#2a2e38}
+.start-footer button{flex:1;background:#3d4454;color:#eee;border:none;padding:8px;border-radius:6px;font-size:12px}
+.start-footer button:hover{background:#4a5265}
+
+/* ---------- Context menu ---------- */
+#context-menu{position:absolute;background:#2a2e38;border-radius:8px;padding:6px;z-index:9600;box-shadow:var(--shadow);min-width:200px}
+#context-menu button{display:block;width:100%;background:none;border:none;color:#eee;text-align:left;padding:8px 12px;border-radius:4px;font-size:13px}
+#context-menu button:hover{background:#3d4454}
+
+/* ---------- App-specifiek ---------- */
+.btn{background:var(--mint);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-weight:600;font-size:13px}
+.btn:hover{background:var(--mint-dark)}
+.btn.secondary{background:#5a6274}
+.btn.danger{background:#c0392b}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;margin-bottom:10px}
+.progress{height:14px;background:#ddd;border-radius:7px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--mint),var(--hp-blue));transition:width .4s}
+.log{background:#1a1a1a;color:#8f8;padding:10px;border-radius:6px;font-family:monospace;font-size:12px;
+  height:160px;overflow:auto;white-space:pre-wrap}
+input[type=text],input[type=password],select{padding:8px 10px;border:1px solid #bbb;border-radius:6px;font-size:13px;width:100%}
+.disk-item{display:flex;align-items:center;gap:10px;padding:10px;border:2px solid #ddd;border-radius:8px;margin-bottom:8px;cursor:pointer;background:#fff}
+.disk-item.selected{border-color:var(--mint);background:#f0f5e6}
+.disk-item .usb-badge{margin-left:auto;background:var(--hp-blue);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px}
+.radio-row{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:13px}
+
+/* Terminal */
+.term{background:#0c0c0c;color:#e0e0e0;font-family:"Cascadia Code",Consolas,monospace;font-size:13px;
+  height:100%;padding:10px;overflow:auto;white-space:pre-wrap}
+.term .prompt{color:#87a752}.term .cmd{color:#fff}.term .out{color:#ccc}
+
+/* Bestanden */
+.files{display:flex;height:100%;margin:-14px}
+.files-side{width:150px;background:#e8e8e8;padding:10px;border-right:1px solid #ccc}
+.files-side button{display:block;width:100%;background:none;border:none;text-align:left;padding:6px 8px;border-radius:4px;font-size:12px}
+.files-side button:hover,.files-side button.active{background:#d4e4bc}
+.files-main{flex:1;padding:12px}
+.files-grid{display:grid;grid-template-columns:repeat(auto-fill,84px);gap:10px;margin-top:10px}
+.file-item{text-align:center;padding:10px 4px;border-radius:8px;cursor:pointer;font-size:12px}
+.file-item:hover{background:#e8f0d8}
+.file-item .ic{font-size:32px;display:block}
+
+/* Android telefoon */
+.phone{width:230px;height:440px;background:#111;border-radius:28px;border:3px solid #333;margin:0 auto;
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.phone-screen{flex:1;background:linear-gradient(180deg,#1a2a4a,#0d1b2e);padding:14px 10px;overflow:auto}
+.phone-status{display:flex;justify-content:space-between;color:#fff;font-size:11px;padding:6px 14px;background:#0a1420}
+.phone-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin-top:8px}
+.phone-app{text-align:center;color:#fff;font-size:10px;cursor:pointer}
+.phone-app .ic{font-size:30px;background:rgba(255,255,255,.12);width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
+.phone-app:hover .ic{background:var(--mint)}
+.phone-dock{display:flex;justify-content:space-around;background:rgba(0,0,0,.4);padding:8px}
+.phone-home{width:36px;height:4px;background:#fff;border-radius:2px;margin:6px auto;opacity:.6}
+
+/* Remote */
+.remote-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qr-box{background:#fff;padding:10px;border-radius:8px;text-align:center}
+.qr-box canvas{image-rendering:pixelated}
+.live-preview{background:#000;border-radius:8px;overflow:hidden;position:relative;aspect-ratio:16/10}
+.live-preview .mini-desktop{position:absolute;inset:0;transform:scale(.32);transform-origin:top left;width:312%;height:312%;
+  background:linear-gradient(135deg,#2d4a22,#87a752 45%,#1a3a5c);padding:20px;color:#fff}
+.live-dot{position:absolute;top:8px;right:8px;background:#e81123;color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700}
+.stat-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eee;font-size:13px}
+.badge{display:inline-block;background:var(--mint);color:#fff;padding:2px 8px;border-radius:10px;font-size:11px}
+.badge.off{background:#c0392b}
+.badge.blue{background:var(--hp-blue)}
+
+/* Software / instellingen */
+.app-grid{display:grid;grid-template-columns:repeat(auto-fill,110px);gap:10px}
+.app-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;text-align:center;font-size:12px}
+.app-card .ic{font-size:32px;display:block;margin-bottom:6px}
+.app-card .btn{margin-top:8px;padding:5px 10px;font-size:11px}
+
+/* Shutdown */
+#shutdown{position:absolute;inset:0;background:rgba(0,0,0,.92);z-index:9900;display:flex;align-items:center;justify-content:center;color:#fff}
+.shutdown-box{text-align:center}
+.shutdown-box h2{margin:14px 0;font-weight:300}
+.shutdown-box button{background:var(--mint);color:#fff;border:none;padding:10px 20px;border-radius:6px}
+
+@media(max-width:700px){
+  #startmenu{width:94vw}
+  .remote-grid{grid-template-columns:1fr}
+  .window{min-width:280px}
+}

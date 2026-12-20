@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HP OS — Desktop Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BOOT SCREEN ============ -->
+<div id="boot">
+  <div class="boot-logo">
+    <div class="boot-icon">⬢</div>
+    <h1>HP OS</h1>
+    <p>Gebaseerd op Linux · XFCE Desktop</p>
+  </div>
+  <div class="boot-bar"><div id="boot-progress"></div></div>
+  <p id="boot-text">Opstarten...</p>
+  <p class="boot-hint">HP Slimline 450 · USB-schijf · Druk op F9 voor bootmenu</p>
+</div>
+
+<!-- ============ DESKTOP ============ -->
+<div id="desktop" class="hidden">
+  <!-- Bureaublad iconen -->
+  <div id="desktop-icons"></div>
+
+  <!-- Vensters -->
+  <div id="windows"></div>
+
+  <!-- Startmenu -->
+  <div id="startmenu" class="hidden">
+    <div class="start-header">
+      <div class="start-user"><span class="avatar">👤</span><div><b>hpuser</b><small>hp-os · 192.168.1.42</small></div></div>
+      <input id="start-search" placeholder="🔍  Zoeken...">
+    </div>
+    <div class="start-body">
+      <div class="start-apps" id="start-apps"></div>
+      <div class="start-side">
+        <button data-app="installer">💿 HP OS Installeren</button>
+        <button data-app="remote">📡 Remote Control</button>
+        <button data-app="android">📱 Android (Waydroid)</button>
+        <button data-app="terminal">⬛ Terminal</button>
+        <button data-app="settings">⚙️ Instellingen</button>
+        <button data-app="software">🛒 Software</button>
+      </div>
+    </div>
+    <div class="start-footer">
+      <button id="btn-lock">🔒 Vergrendelen</button>
+      <button id="btn-logout">↩ Uitloggen</button>
+      <button id="btn-reboot">🔄 Opnieuw starten</button>
+      <button id="btn-power">⏻ Afsluiten</button>
+    </div>
+  </div>
+
+  <!-- Taakbalk -->
+  <div id="taskbar">
+    <button id="start-btn"><span class="start-logo">⬢</span> Menu</button>
+    <div id="task-buttons"></div>
+    <div class="tray">
+      <span class="tray-item" title="WiFi verbonden">📶</span>
+      <span class="tray-item" title="Geluid">🔊</span>
+      <span class="tray-item" title="Batterij 87%">🔋</span>
+      <span class="tray-item" title="Remote actief" id="tray-remote">📡</span>
+      <span id="clock">--:--</span>
+    </div>
+  </div>
+
+  <!-- Context menu -->
+  <div id="context-menu" class="hidden">
+    <button data-act="refresh">🔄 Vernieuwen</button>
+    <button data-act="wallpaper">🖼️ Achtergrond wijzigen</button>
+    <button data-act="terminal">⬛ Terminal openen</button>
+    <button data-act="installer">💿 HP OS installeren</button>
+    <button data-act="remote">📡 Remote control info</button>
+  </div>
+
+  <!-- Shutdown overlay -->
+  <div id="shutdown" class="hidden">
+    <div class="shutdown-box">
+      <div class="boot-icon">⏻</div>
+      <h2 id="shutdown-text">Afsluiten...</h2>
+      <button id="shutdown-back" class="hidden">↩ Terug naar bureaublad</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

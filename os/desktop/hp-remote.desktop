@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Remote Control
+Comment=Live meekijken & besturen via IP (VNC + web)
+Exec=xdg-open http://localhost:8080
+Icon=network-wireless
+Terminal=false
+Categories=Network;System;
